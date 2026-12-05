@@ -1,2 +1,2 @@
 plugins { id 'com.android.application' }
-android { namespace 'com.moa.planner'; compileSdk 35; defaultConfig { applicationId 'com.moa.planner'; minSdk 23; targetSdk 34; versionCode 5; versionName '1.2.0' } }
+android { namespace 'com.moa.planner'; compileSdk 35; defaultConfig { applicationId 'com.moa.planner'; minSdk 23; targetSdk 34; versionCode 6; versionName '1.2.1' } }
