@@ -1,13 +1,1 @@
-# 뷰냥 (ViewNyang)
-
-Android 전용 만화 읽기 앱.
-
-## 0.4.0
-기존 화면 번역 오버레이 구조를 폐기하고, newtoki1.org 열람 전용 WebView 리더로 변경했습니다.
-
-- 회차 URL에 진입하면 읽기 잠금 자동 ON
-- 정지 탭은 페이지에 전달하지 않아 실수로 다음 화나 링크가 눌리지 않음
-- 손가락을 움직이는 세로 스크롤은 그대로 동작
-- 읽기 잠금 중 페이지의 자동스크롤 호출 차단
-- 필요할 때 상단 잠금 OFF로 사이트 버튼을 직접 사용할 수 있음
-- 핀치 확대/축소 지원
+# 모아 / Moa Planner\n\nSeparate Android app for private local commission tracking, notes, themes and deadlines. Google Sheets and Calendar links are optional external shortcuts; authenticated automatic sync is not implemented. Build via GitHub Actions on moa-planner. No private data is stored in source. Debug APK is intended for sideload testing.

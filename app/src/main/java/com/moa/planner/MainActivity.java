@@ -1,0 +1,8 @@
+package com.moa.planner;
+import android.app.Activity;import android.os.Bundle;import android.webkit.*;import android.content.Intent;import android.net.Uri;import android.graphics.Color;
+public class MainActivity extends Activity {
+ WebView view;
+ @Override public void onCreate(Bundle state){super.onCreate(state);getWindow().setStatusBarColor(Color.rgb(247,245,250));getWindow().setNavigationBarColor(Color.WHITE);getWindow().getDecorView().setSystemUiVisibility(0x00002000);view=new WebView(this);setContentView(view);WebSettings s=view.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);view.setWebChromeClient(new WebChromeClient());view.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return !req.getUrl().toString().startsWith("file:///android_asset/");}});view.addJavascriptInterface(new Bridge(),"Native");view.loadUrl("file:///android_asset/index.html");}
+ class Bridge{@JavascriptInterface public void open(String url){runOnUiThread(()->{try{Uri uri=Uri.parse(url);if("https".equals(uri.getScheme()))startActivity(new Intent(Intent.ACTION_VIEW,uri));}catch(Exception e){}});}@JavascriptInterface public void share(String value){runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,value);startActivity(Intent.createChooser(i,"모아 백업"));});}}
+ @Override public void onBackPressed(){view.evaluateJavascript("if(document.getElementById('dlg').open){closeD();true}else if(tab!=='home'){go('home');true}else{false}",r->{if("false".equals(r))finish();});}
+}
